@@ -1,0 +1,29 @@
+@model IEnumerable<StackOverflowClone.Models.Question>
+
+@{
+    ViewData["Title"] = "All Questions";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ask a New Question</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a asp-action="Details" asp-route-id="@item.Id">@Html.DisplayFor(modelItem => item.Title)</a>
+                    </h5>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        @item.Answers.Count @(item.Answers.Count == 1 ? "Answer" : "Answers") | Posted by <strong>@Html.DisplayFor(modelItem => item.PostedBy)</strong> on @item.PostedDate.ToShortDateString()
+                    </h6>
+                </div>
+            </div>
+        </div>
+    }
+</div>
